@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meter History",
+        "description": "Add Meter History. Meters are managed in the Meter History sidebar panel."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Meter History is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_reading": {
+        "name": "Latest reading"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "domain": "meter_history",
+  "name": "Meter History",
+  "codeowners": [
+    "@d3molite"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom",
+    "recorder"
+  ],
+  "documentation": "https://github.com/demolite-homeassistant/hass-meter-history",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/demolite-homeassistant/hass-meter-history/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.5.0"
+}
