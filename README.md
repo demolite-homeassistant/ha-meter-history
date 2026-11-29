@@ -24,7 +24,7 @@ A Home Assistant integration for meters you read by hand. It keeps the full read
 ### HACS
 
 1. Open **HACS**, open the menu at the top right and choose **Custom repositories**.
-2. Add `https://github.com/demolite-homeassistant/hass-meter-history` with type **Integration**.
+2. Add `https://github.com/demolite-homeassistant/ha-meter-history` with type **Integration**.
 3. Search for **Meter History** in HACS and download it.
 4. Restart Home Assistant.
 5. Go to **Settings → Devices & services → Add integration** and add **Meter History**.
