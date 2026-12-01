@@ -6,7 +6,7 @@ import unittest
 from datetime import date
 
 from core.models import BaseFee, GasFactor, Meter, MeterSwap, MeterType, PriceEntry, Reading
-from core.monthly import monthly_comparison
+from core.monthly import complete_months, monthly_comparison
 
 
 def reading(day: date, value: float) -> Reading:
@@ -103,6 +103,30 @@ class MonthlyEnergyAndCostTests(unittest.TestCase):
 
         self.assertEqual(11.0, cost[0])
         self.assertEqual(5.0, cost[1])
+
+
+class CompleteMonthTests(unittest.TestCase):
+    def test_partly_covered_first_and_last_month_are_not_complete(self) -> None:
+        water = meter(MeterType.WATER)
+        water.readings = [reading(date(2024, 1, 15), 0.0), reading(date(2024, 4, 10), 86.0)]
+
+        months = complete_months(water)["volume"]
+
+        self.assertEqual([(2024, 2), (2024, 3)], list(months))
+
+    def test_month_touched_by_interval_without_energy_is_not_complete(self) -> None:
+        gas = meter()
+        gas.gas_factors = [GasFactor("f", date(2021, 3, 1), 10.0, 1.0)]
+        gas.readings = [
+            reading(date(2021, 1, 1), 0.0),
+            reading(date(2021, 2, 15), 10.0),
+            reading(date(2021, 4, 1), 20.0),
+        ]
+
+        months = complete_months(gas)
+
+        self.assertEqual([(2021, 3)], list(months["energy"]))
+        self.assertEqual(3, len(months["volume"]))
 
 
 if __name__ == "__main__":

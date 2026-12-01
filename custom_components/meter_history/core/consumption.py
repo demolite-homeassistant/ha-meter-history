@@ -111,7 +111,7 @@ def _base_fee_days(meter: Meter) -> Iterator[date]:
         return
 
     first_price = min(price.valid_from for price in meter.prices)
-    day = _first_of_month_on_or_after(max(min(entry_dates), first_price))
+    day = first_of_month_on_or_after(max(min(entry_dates), first_price))
     last_entry = max(entry_dates)
     while day <= last_entry:
         yield day
@@ -126,7 +126,7 @@ def _valid_at[T: (GasFactor, PriceEntry)](entries: Iterable[T], day: date) -> T 
     return max(valid, key=lambda entry: entry.valid_from, default=None)
 
 
-def _first_of_month_on_or_after(day: date) -> date:
+def first_of_month_on_or_after(day: date) -> date:
     """
     Return the given day if it is a first of a month, otherwise the next first of a month.
     """
