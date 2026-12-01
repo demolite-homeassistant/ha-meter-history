@@ -4,6 +4,7 @@ import { openConfirmDialog, openFormDialog } from "./dialogs.js";
 import { ENTRY_KINDS, findEntry } from "./entries.js";
 import { formatDate } from "./html.js";
 import { formatImportErrors, importSummary, parseImportText } from "./import.js";
+import { renderKeyFigures } from "./key-figures.js";
 import { loadHiddenYears, saveHiddenYears } from "./preferences.js";
 import { STYLES } from "./styles.js";
 import { availableTabs, renderTabs } from "./tabs.js";
@@ -87,9 +88,11 @@ class MeterHistoryPanel extends HTMLElement {
     if (this.#loadError) {
       content.innerHTML = renderLoadError(this.#loadError);
     } else if (meter) {
-      const chart = this.#chartModel(meter);
+      const metric = this.#currentMetric(meter);
+      const chart = this.#chartModel(meter, metric);
+      const keyFigures = renderKeyFigures(meter, metric, { currency: this.#currency(), year: new Date().getFullYear() });
       content.innerHTML =
-        renderMeterDetail(meter) +
+        renderMeterDetail(meter, keyFigures) +
         renderYearChart(meter, chart, this.#chartTable) +
         renderTabs(meter, this.#currentTab(meter), this.#currency());
       bindYearChart(content.querySelector(".year-chart"), chart);
@@ -150,10 +153,16 @@ class MeterHistoryPanel extends HTMLElement {
   }
 
   /**
-   * Build the year comparison for the chosen metric, falling back to volume when it is not available.
+   * Return the chosen metric, falling back to volume when the meter does not offer it.
    */
-  #chartModel(meter) {
-    const metric = availableMetrics(meter).includes(this.#chartMetric) ? this.#chartMetric : "volume";
+  #currentMetric(meter) {
+    return availableMetrics(meter).includes(this.#chartMetric) ? this.#chartMetric : "volume";
+  }
+
+  /**
+   * Build the year comparison for a metric.
+   */
+  #chartModel(meter, metric) {
     return buildChartModel(meter, metric, {
       dark: this.#isDark(),
       currency: this.#currency(),

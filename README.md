@@ -12,6 +12,7 @@ A Home Assistant integration for meters you read by hand. It keeps the full read
 - External statistics for volume, energy and cost, usable in the Energy dashboard
 - One "Latest reading" sensor and device per meter
 - Year comparison chart with one line per year
+- Key figures: last month, rolling 12 months, year forecast and cost split
 - Admin-only sidebar panel, no external dependencies
 
 ## Requirements
@@ -95,6 +96,17 @@ Do not use the price options of the Energy dashboard, as the cost statistic alre
 The meter page shows one line per year from January to December, with a switch between m³, kWh and cost. Each period between two readings is split by days across the months it covers, so a reading on the first of a month counts for the month before. This split only affects the chart, not the statistics.
 
 Click a year in the legend to hide or show it. The selection is remembered per meter in the browser. **Show table** lists all monthly values.
+
+## Key figures
+
+The details card shows key figures for the metric selected in the year comparison:
+
+- **Last month:** the latest month fully covered by readings, compared to the month before and to the same month last year.
+- **Last 12 months:** total up to the last month, compared to the 12 months before.
+- **Forecast:** expected total for the current year. Complete months use their actual values, the rest follows a seasonal curve fitted to the last three years. Cost forecasts use the latest price. Needs at least 12 complete months.
+- **Cost split** (cost only): base fee, usage cost and effective price per kWh or m³ of the last month.
+
+Figures without enough data show a dash.
 
 ## Sensor
 

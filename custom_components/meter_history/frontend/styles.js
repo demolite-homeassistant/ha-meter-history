@@ -91,11 +91,36 @@ export const STYLES = `
     justify-content: flex-end;
     flex-wrap: wrap;
   }
+  .detail-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 24px;
+    margin-bottom: 16px;
+  }
   .details {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: 8px 24px;
-    margin-bottom: 16px;
+  }
+  .key-figures {
+    flex: 1 1 320px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .figure {
+    border: 1px solid var(--divider-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .figure-label, .figure-change {
+    color: var(--secondary-text-color);
+    font-size: 12px;
+  }
+  .figure-value {
+    font-size: 18px;
+    margin: 2px 0;
   }
   button {
     font: inherit;

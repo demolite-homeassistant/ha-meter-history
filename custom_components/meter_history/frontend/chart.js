@@ -1,13 +1,9 @@
 import { escapeHtml, formatNumber } from "./html.js";
+import { METRICS, metricUnit } from "./metrics.js";
 
 const PALETTES = {
   light: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
   dark: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
-};
-const METRICS = {
-  volume: { label: "m³", decimals: 1 },
-  energy: { label: "kWh", decimals: 0 },
-  cost: { label: null, decimals: 2 },
 };
 const WIDTH = 800;
 const HEIGHT = 260;
@@ -42,7 +38,7 @@ export function buildChartModel(meter, metric, { dark, currency, hiddenYears = n
     years,
     visibleYears: years.filter((year) => year.visible),
     scaleMax: niceMax(max),
-    unit: definition.label ?? currency,
+    unit: metricUnit(metric, currency),
     decimals: definition.decimals,
     months: monthNames(),
   };

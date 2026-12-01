@@ -19,17 +19,20 @@ export function renderMeterList(meters) {
 }
 
 /**
- * Render the detail page of one meter.
+ * Render the details card of one meter with the given key figures markup next to the details.
  */
-export function renderMeterDetail(meter) {
+export function renderMeterDetail(meter, keyFigures = "") {
   return `
     <div class="card narrow">
-      <div class="details">
-        <span class="muted">Name</span><span>${escapeHtml(meter.name)}</span>
-        <span class="muted">Type</span><span>${METER_TYPE_LABELS[meter.meter_type]}</span>
-        <span class="muted">Meter number</span><span>${escapeHtml(meter.meter_number ?? "–")}</span>
-        <span class="muted">Costs</span><span>${meter.costs_enabled ? "On" : "Off"}</span>
-        <span class="muted">Latest reading</span><span>${renderLatestValue(meter)} ${renderLatestDate(meter)}</span>
+      <div class="detail-body">
+        <div class="details">
+          <span class="muted">Name</span><span>${escapeHtml(meter.name)}</span>
+          <span class="muted">Type</span><span>${METER_TYPE_LABELS[meter.meter_type]}</span>
+          <span class="muted">Meter number</span><span>${escapeHtml(meter.meter_number ?? "–")}</span>
+          <span class="muted">Costs</span><span>${meter.costs_enabled ? "On" : "Off"}</span>
+          <span class="muted">Latest reading</span><span>${renderLatestValue(meter)} ${renderLatestDate(meter)}</span>
+        </div>
+        ${keyFigures}
       </div>
       <div class="actions">
         <button class="danger" data-action="delete-meter">Delete meter</button>
