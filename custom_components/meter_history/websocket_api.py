@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
+from datetime import date
 from typing import Any
 
 import voluptuous as vol
@@ -10,6 +11,7 @@ import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
+from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN
 from .core.errors import MeterHistoryError
@@ -24,6 +26,7 @@ from .core.models import (
     Reading,
 )
 from .core.consumption import latest_meter_value
+from .core.key_figures import calculate_key_figures
 from .core.monthly import monthly_comparison
 from .runtime import MeterHistoryRuntime
 
@@ -107,14 +110,15 @@ def _get_runtime(
 @_command("meters/list", {})
 async def _list_meters(runtime: MeterHistoryRuntime, msg: dict[str, Any]) -> dict[str, Any]:
     """
-    Return all meters with all of their entries and their latest value.
+    Return all meters with all of their entries, their latest value, monthly values and key figures.
     """
-    return {"meters": [_meter_with_latest(meter) for meter in runtime.meters.list_meters()]}
+    today = dt_util.now().date()
+    return {"meters": [_meter_with_derived_data(meter, today) for meter in runtime.meters.list_meters()]}
 
 
-def _meter_with_latest(meter: Meter) -> dict[str, Any]:
+def _meter_with_derived_data(meter: Meter, today: date) -> dict[str, Any]:
     """
-    Serialise a meter and add its latest value and the monthly year comparison.
+    Serialise a meter and add its latest value, the monthly year comparison and its key figures.
     """
     latest = latest_meter_value(meter)
     summary = {"date": latest.day.isoformat(), "value": latest.value} if latest else None
@@ -122,7 +126,8 @@ def _meter_with_latest(meter: Meter) -> dict[str, Any]:
         metric: {str(year): months for year, months in years.items()}
         for metric, years in monthly_comparison(meter).items()
     }
-    return {**meter.to_dict(), "latest": summary, "monthly": monthly}
+    key_figures = calculate_key_figures(meter, today).to_dict()
+    return {**meter.to_dict(), "latest": summary, "monthly": monthly, "key_figures": key_figures}
 
 
 @_command("meters/create", {vol.Required("meter_type"): vol.Coerce(MeterType), **_METER_FIELDS})
